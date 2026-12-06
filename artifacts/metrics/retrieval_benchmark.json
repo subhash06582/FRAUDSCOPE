@@ -1,0 +1,45 @@
+{
+  "n_queries": 200,
+  "index_stats": {
+    "indexed_cases": 3600,
+    "embedding_dim": 384,
+    "total_encode_ms": 29565.13,
+    "per_narrative_encode_ms": 8.213
+  },
+  "benchmarks": {
+    "B1_BM25_Lexical": {
+      "precision_at_5": 0.713,
+      "recall_at_5_capped": 0.713,
+      "mrr": 0.7154,
+      "strict_subpattern_precision_at_5": 0.259,
+      "strict_subpattern_mrr": 0.3947,
+      "latency_p50_ms": 13.895,
+      "latency_p95_ms": 22.851,
+      "meets_precision_target_gt_0_80": false,
+      "meets_mrr_target_gt_0_75": false
+    },
+    "B2_MiniLM_Unfiltered": {
+      "precision_at_5": 0.68,
+      "recall_at_5_capped": 0.68,
+      "mrr": 0.6893,
+      "strict_subpattern_precision_at_5": 0.268,
+      "strict_subpattern_mrr": 0.3214,
+      "latency_p50_ms": 12.941,
+      "latency_p95_ms": 19.897,
+      "meets_precision_target_gt_0_80": false,
+      "meets_mrr_target_gt_0_75": false
+    },
+    "B3_MiniLM_MetadataFiltered": {
+      "precision_at_5": 0.94,
+      "recall_at_5_capped": 0.94,
+      "mrr": 0.94,
+      "strict_subpattern_precision_at_5": 0.337,
+      "strict_subpattern_mrr": 0.4005,
+      "latency_p50_ms": 24.462,
+      "latency_p95_ms": 28.715,
+      "meets_precision_target_gt_0_80": true,
+      "meets_mrr_target_gt_0_75": true,
+      "gate_g3_trigger_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "total_cases": 15000,
+  "fraud_cases": 3000,
+  "fraud_rate": 0.2,
+  "seeded_conflicts": 1229,
+  "missing_kyc_docs": 1295,
+  "typology_distribution": {
+    "LEGIT": 12000,
+    "ATO": 750,
+    "MONEY_MULE": 750,
+    "APP": 750,
+    "CNP": 750
+  },
+  "temporal_cutoffs": {
+    "train_max_step": 506,
+    "val_max_step": 616,
+    "test_max_step": 720
+  },
+  "splits": {
+    "train": {
+      "rows": 10490,
+      "fraud": 2089
+    },
+    "val": {
+      "rows": 2258,
+      "fraud": 452
+    },
+    "test": {
+      "rows": 2252,
+      "fraud": 459
+    }
+  },
+  "precedent_archive_rows": 3600,
+  "duckdb_path": "D:\\M.TECH\\SEM-4\\DISSERTATION\\FRAUDSCOPE\\data\\processed\\fraudscope_cases.duckdb"
+}

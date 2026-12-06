@@ -1,0 +1,231 @@
+{
+  "midsem_demo_cases": [
+    {
+      "case_id": "FS-617-12754",
+      "ground_truth": "ATO",
+      "amount_usd": 4814.75,
+      "channel": "WEB_BANKING",
+      "gate_g1_passed": true,
+      "predicted_typology": "ATO",
+      "calibrated_p_fraud": 1.0,
+      "top_class_confidence": 0.9998,
+      "gate_g2_triggered": false,
+      "top_3_shap_drivers": [
+        {
+          "feature": "failed_login_attempts_24h",
+          "value": 9.0,
+          "shap": 4.4312
+        },
+        {
+          "feature": "geo_velocity_log_kmh",
+          "value": 6.785,
+          "shap": 2.1077
+        },
+        {
+          "feature": "ip_device_country_mismatch",
+          "value": 1.0,
+          "shap": 1.3971
+        }
+      ],
+      "shap_additivity_error": 1.2434497875801753e-14,
+      "top_precedent_id": "FS-343-07029",
+      "top_precedent_typology": "ATO",
+      "max_precedent_similarity": 0.7337,
+      "gate_g3_triggered": false,
+      "stage_latencies_ms": {
+        "gate_g1": 0.064,
+        "agent1_profiler": 0.025,
+        "agent2_lightgbm": 245.792,
+        "treeshap_xai": 11.886,
+        "agent3_retrieval": 251.151,
+        "total_midsem_pipeline": 508.918
+      }
+    },
+    {
+      "case_id": "FS-623-12875",
+      "ground_truth": "APP",
+      "amount_usd": 61970.11,
+      "channel": "WIRE_TRANSFER",
+      "gate_g1_passed": true,
+      "predicted_typology": "APP",
+      "calibrated_p_fraud": 1.0,
+      "top_class_confidence": 0.9996,
+      "gate_g2_triggered": false,
+      "top_3_shap_drivers": [
+        {
+          "feature": "log_amount_usd",
+          "value": 11.034,
+          "shap": 6.0447
+        },
+        {
+          "feature": "new_beneficiary_risk_score",
+          "value": 1.074,
+          "shap": 0.6277
+        },
+        {
+          "feature": "amount_to_income_ratio",
+          "value": 13.521,
+          "shap": 0.2137
+        }
+      ],
+      "shap_additivity_error": 3.552713678800501e-15,
+      "top_precedent_id": "FS-214-04408",
+      "top_precedent_typology": "APP",
+      "max_precedent_similarity": 0.6586,
+      "gate_g3_triggered": false,
+      "stage_latencies_ms": {
+        "gate_g1": 0.047,
+        "agent1_profiler": 0.019,
+        "agent2_lightgbm": 0.992,
+        "treeshap_xai": 10.972,
+        "agent3_retrieval": 42.639,
+        "total_midsem_pipeline": 54.67
+      }
+    },
+    {
+      "case_id": "FS-617-12751",
+      "ground_truth": "MONEY_MULE",
+      "amount_usd": 303.05,
+      "channel": "WIRE_TRANSFER",
+      "gate_g1_passed": true,
+      "predicted_typology": "MONEY_MULE",
+      "calibrated_p_fraud": 1.0,
+      "top_class_confidence": 0.9997,
+      "gate_g2_triggered": false,
+      "top_3_shap_drivers": [
+        {
+          "feature": "account_tenure_log_days",
+          "value": 3.526,
+          "shap": 6.1951
+        },
+        {
+          "feature": "txn_count_24h",
+          "value": 23.0,
+          "shap": 2.1232
+        },
+        {
+          "feature": "txn_count_1h",
+          "value": 8.0,
+          "shap": 0.525
+        }
+      ],
+      "shap_additivity_error": 4.440892098500626e-16,
+      "top_precedent_id": "FS-033-00643",
+      "top_precedent_typology": "MONEY_MULE",
+      "max_precedent_similarity": 0.618,
+      "gate_g3_triggered": false,
+      "stage_latencies_ms": {
+        "gate_g1": 0.076,
+        "agent1_profiler": 0.023,
+        "agent2_lightgbm": 1.452,
+        "treeshap_xai": 9.106,
+        "agent3_retrieval": 35.301,
+        "total_midsem_pipeline": 45.959
+      }
+    },
+    {
+      "case_id": "FS-617-12749",
+      "ground_truth": "CNP",
+      "amount_usd": 969.93,
+      "channel": "CARD_ECOMMERCE",
+      "gate_g1_passed": true,
+      "predicted_typology": "CNP",
+      "calibrated_p_fraud": 1.0,
+      "top_class_confidence": 0.9996,
+      "gate_g2_triggered": false,
+      "top_3_shap_drivers": [
+        {
+          "feature": "cnp_card_anomaly_score",
+          "value": 1.823,
+          "shap": 4.9405
+        },
+        {
+          "feature": "txn_count_24h",
+          "value": 11.0,
+          "shap": 1.7286
+        },
+        {
+          "feature": "velocity_1h_to_daily_avg",
+          "value": 56.629,
+          "shap": 0.824
+        }
+      ],
+      "shap_additivity_error": 7.993605777301127e-15,
+      "top_precedent_id": "FS-065-01282",
+      "top_precedent_typology": "CNP",
+      "max_precedent_similarity": 0.735,
+      "gate_g3_triggered": false,
+      "stage_latencies_ms": {
+        "gate_g1": 0.078,
+        "agent1_profiler": 0.022,
+        "agent2_lightgbm": 1.449,
+        "treeshap_xai": 9.214,
+        "agent3_retrieval": 36.742,
+        "total_midsem_pipeline": 47.504
+      }
+    },
+    {
+      "case_id": "FS-617-12748",
+      "ground_truth": "LEGIT",
+      "amount_usd": 69.47,
+      "channel": "CARD_ECOMMERCE",
+      "gate_g1_passed": true,
+      "predicted_typology": "LEGIT",
+      "calibrated_p_fraud": 0.0,
+      "top_class_confidence": 0.9997,
+      "gate_g2_triggered": false,
+      "top_3_shap_drivers": [
+        {
+          "feature": "amount_to_30d_avg_ratio",
+          "value": 0.357,
+          "shap": 1.4865
+        },
+        {
+          "feature": "amount_zscore_30d",
+          "value": -1.268,
+          "shap": 0.6992
+        },
+        {
+          "feature": "txn_count_24h",
+          "value": 4.0,
+          "shap": 0.4232
+        }
+      ],
+      "shap_additivity_error": 8.881784197001252e-16,
+      "top_precedent_id": "FS-432-08873",
+      "top_precedent_typology": "LEGIT",
+      "max_precedent_similarity": 0.6578,
+      "gate_g3_triggered": false,
+      "stage_latencies_ms": {
+        "gate_g1": 0.081,
+        "agent1_profiler": 0.022,
+        "agent2_lightgbm": 1.497,
+        "treeshap_xai": 9.108,
+        "agent3_retrieval": 57.358,
+        "total_midsem_pipeline": 68.067
+      }
+    }
+  ],
+  "end_to_end_latency_profile_50_cases": {
+    "agent1": {
+      "p50_ms": 0.02,
+      "p95_ms": 0.023
+    },
+    "agent2": {
+      "p50_ms": 1.357,
+      "p95_ms": 1.504
+    },
+    "treeshap": {
+      "p50_ms": 9.012,
+      "p95_ms": 9.466
+    },
+    "agent3": {
+      "p50_ms": 23.445,
+      "p95_ms": 26.378
+    },
+    "total": {
+      "p50_ms": 33.959,
+      "p95_ms": 37.024
+    }
+  }
+}

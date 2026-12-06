@@ -1,0 +1,237 @@
+{
+  "case_id": "FS-617-12749",
+  "target_class": "CNP",
+  "base_value": -5.523069335793562,
+  "predicted_raw_margin": 3.150597685260431,
+  "predicted_probability": 0.9995523297479042,
+  "additivity_error": 7.993605777301127e-15,
+  "contributions": [
+    {
+      "feature_name": "cnp_card_anomaly_score",
+      "feature_value": 1.8225500583648682,
+      "shap_value": 4.940496988861987,
+      "abs_shap_value": 4.940496988861987,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "txn_count_24h",
+      "feature_value": 11.0,
+      "shap_value": 1.7285839924451676,
+      "abs_shap_value": 1.7285839924451676,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "velocity_1h_to_daily_avg",
+      "feature_value": 56.629215240478516,
+      "shap_value": 0.8239911721230162,
+      "abs_shap_value": 0.8239911721230162,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "txn_count_1h",
+      "feature_value": 7.0,
+      "shap_value": 0.7256710176543091,
+      "abs_shap_value": 0.7256710176543091,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "geo_velocity_log_kmh",
+      "feature_value": 1.1600209474563599,
+      "shap_value": 0.22343739510129637,
+      "abs_shap_value": 0.22343739510129637,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "velocity_24h_to_30d_avg",
+      "feature_value": 3.7078652381896973,
+      "shap_value": 0.17376226607100612,
+      "abs_shap_value": 0.17376226607100612,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "is_vpn_or_proxy_flag",
+      "feature_value": 1.0,
+      "shap_value": 0.10112285513079482,
+      "abs_shap_value": 0.10112285513079482,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "failed_login_attempts_24h",
+      "feature_value": 0.0,
+      "shap_value": 0.07520069929597531,
+      "abs_shap_value": 0.07520069929597531,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "amount_to_90d_avg_ratio",
+      "feature_value": 3.6630160808563232,
+      "shap_value": -0.06684561751166428,
+      "abs_shap_value": 0.06684561751166428,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "amount_to_income_ratio",
+      "feature_value": 0.06125873699784279,
+      "shap_value": -0.046798803761359926,
+      "abs_shap_value": 0.046798803761359926,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "log_amount_usd",
+      "feature_value": 6.878254413604736,
+      "shap_value": -0.03279569277591395,
+      "abs_shap_value": 0.03279569277591395,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "kyc_risk_tier_num",
+      "feature_value": 1.0,
+      "shap_value": 0.018126079118628485,
+      "abs_shap_value": 0.018126079118628485,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "amount_zscore_30d",
+      "feature_value": 8.032659530639648,
+      "shap_value": -0.015876478745774913,
+      "abs_shap_value": 0.015876478745774913,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "account_tenure_log_days",
+      "feature_value": 7.367708683013916,
+      "shap_value": 0.0087237452637622,
+      "abs_shap_value": 0.0087237452637622,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "new_beneficiary_risk_score",
+      "feature_value": 0.0,
+      "shap_value": 0.008430956550007368,
+      "abs_shap_value": 0.008430956550007368,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "ip_kyc_country_mismatch",
+      "feature_value": 0.0,
+      "shap_value": 0.00373883589087254,
+      "abs_shap_value": 0.00373883589087254,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "is_new_device_flag",
+      "feature_value": 0.0,
+      "shap_value": 0.003187542409654553,
+      "abs_shap_value": 0.003187542409654553,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "amount_to_30d_avg_ratio",
+      "feature_value": 4.135456562042236,
+      "shap_value": 0.0030759259060033567,
+      "abs_shap_value": 0.0030759259060033567,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "ip_device_country_mismatch",
+      "feature_value": 0.0,
+      "shap_value": -0.0012858332006989064,
+      "abs_shap_value": 0.0012858332006989064,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "is_night_hour",
+      "feature_value": 0.0,
+      "shap_value": -0.0012589028182954935,
+      "abs_shap_value": 0.0012589028182954935,
+      "direction": "risk_decreasing"
+    },
+    {
+      "feature_name": "biometric_failed_or_skipped",
+      "feature_value": 0.0,
+      "shap_value": 0.0006336982250607132,
+      "abs_shap_value": 0.0006336982250607132,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "password_reset_24h_flag",
+      "feature_value": 0.0,
+      "shap_value": 0.0003451798201653207,
+      "abs_shap_value": 0.0003451798201653207,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "kyc_verified_flag",
+      "feature_value": 1.0,
+      "shap_value": 0.0,
+      "abs_shap_value": 0.0,
+      "direction": "neutral"
+    },
+    {
+      "feature_name": "emulator_or_rooted_flag",
+      "feature_value": 0.0,
+      "shap_value": 0.0,
+      "abs_shap_value": 0.0,
+      "direction": "neutral"
+    }
+  ],
+  "top_drivers": [
+    {
+      "feature_name": "cnp_card_anomaly_score",
+      "feature_value": 1.8225500583648682,
+      "shap_value": 4.940496988861987,
+      "abs_shap_value": 4.940496988861987,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "txn_count_24h",
+      "feature_value": 11.0,
+      "shap_value": 1.7285839924451676,
+      "abs_shap_value": 1.7285839924451676,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "velocity_1h_to_daily_avg",
+      "feature_value": 56.629215240478516,
+      "shap_value": 0.8239911721230162,
+      "abs_shap_value": 0.8239911721230162,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "txn_count_1h",
+      "feature_value": 7.0,
+      "shap_value": 0.7256710176543091,
+      "abs_shap_value": 0.7256710176543091,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "geo_velocity_log_kmh",
+      "feature_value": 1.1600209474563599,
+      "shap_value": 0.22343739510129637,
+      "abs_shap_value": 0.22343739510129637,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "velocity_24h_to_30d_avg",
+      "feature_value": 3.7078652381896973,
+      "shap_value": 0.17376226607100612,
+      "abs_shap_value": 0.17376226607100612,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "is_vpn_or_proxy_flag",
+      "feature_value": 1.0,
+      "shap_value": 0.10112285513079482,
+      "abs_shap_value": 0.10112285513079482,
+      "direction": "risk_increasing"
+    },
+    {
+      "feature_name": "failed_login_attempts_24h",
+      "feature_value": 0.0,
+      "shap_value": 0.07520069929597531,
+      "abs_shap_value": 0.07520069929597531,
+      "direction": "risk_increasing"
+    }
+  ],
+  "latency_ms": 7.295499992324039
+}

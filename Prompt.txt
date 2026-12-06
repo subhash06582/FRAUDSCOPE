@@ -1,0 +1,9 @@
+Act as a university topper and expert project developer. Build my project from scratch up to the mid-semester milestone, strictly following the approved project plan, abstract, and previously shared viva presentation. Maintain academic and technical excellence, avoid hallucinations or unsupported assumptions, and do not deviate from the approved scope. Ensure the implementation is complete, properly tested, and accurately documented.
+
+TEST : # Launch the interactive Mid-Semester dashboard in your browser
+streamlit run fraudscope/demo/midsem_app.py
+
+# Or run the automated CLI demo + audit verification + tests
+python scripts/run_midsem_demo.py
+python scripts/verify_audit_chain.py
+pytest
