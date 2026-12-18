@@ -10,7 +10,7 @@ from fraudscope.config import METRICS_DIR, SHAP_DIR, SYNTHETIC_DATA_DIR
 from fraudscope.data.synthetic_generator import row_to_alert_payload_dict
 from fraudscope.models.predictor import TypologyClassifierAgent
 from fraudscope.profiling.behaviour_profiler import BehaviourProfiler
-from fraudscope.schemas.transaction import validate_alert_payload
+from fraudscope.schemas.transaction import FraudTypology, validate_alert_payload
 from fraudscope.xai.treeshap_explainer import TreeShapExplainerAgent
 
 
@@ -46,3 +46,23 @@ def test_synthetic_typology_agent2_and_treeshap_additivity() -> None:
     assert exp.additivity_error < 1e-3
     assert exp.latency_ms < 150.0
     assert (SHAP_DIR / "sample_waterfall.html").exists()
+
+
+def test_gate_g2_triggers_on_low_confidence_test_cases() -> None:
+    test_df = pd.read_parquet(SYNTHETIC_DATA_DIR / "synthetic_test.parquet")
+    profiler = BehaviourProfiler()
+    agent2 = TypologyClassifierAgent(model_name="typology_lightgbm")
+
+    # Find real ambiguous test cases where LightGBM top confidence < 0.60
+    probs = agent2.model.predict_proba(test_df[agent2.feature_names].to_numpy())
+    low_conf_mask = probs.max(axis=1) < 0.60
+    assert low_conf_mask.any(), "Expected ambiguous test cases below Gate G2 threshold"
+
+    ambig_row = test_df[low_conf_mask].iloc[0]
+    g1 = validate_alert_payload(row_to_alert_payload_dict(ambig_row))
+    assert g1.payload is not None
+    pred = agent2.predict(profiler.profile(g1.payload))
+    assert pred.top_class_confidence < 0.60
+    assert pred.gate_g2_triggered is True
+    assert pred.predicted_typology == FraudTypology.UNCLASSIFIED
+    assert pred.assigned_queue_tag == "Unclassified - Multi-Type Alert"

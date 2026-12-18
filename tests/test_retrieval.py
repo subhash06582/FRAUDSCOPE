@@ -35,3 +35,16 @@ def test_chromadb_live_query_returns_top5() -> None:
     assert len(res.precedents) == 5
     assert all(m.typology == "APP" for m in res.precedents)
     assert 0.0 <= res.max_sim_score <= 1.0
+
+
+def test_gate_g3_triggers_on_low_similarity_ood_query() -> None:
+    retriever = DensePrecedentRetriever()
+    res = retriever.retrieve(
+        "TEST-OOD-G3",
+        "Cryptographic hardware security module firmware checksum mismatch during offline maintenance reboot.",
+        top_k=5,
+        typology_filter=None,
+    )
+    assert res.max_sim_score < 0.50
+    assert res.gate_g3_triggered is True
+    assert res.disclaimer_flag == "Low-Precedent Support"

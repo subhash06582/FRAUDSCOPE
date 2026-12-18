@@ -33,12 +33,12 @@
       "max_precedent_similarity": 0.7337,
       "gate_g3_triggered": false,
       "stage_latencies_ms": {
-        "gate_g1": 0.064,
-        "agent1_profiler": 0.025,
-        "agent2_lightgbm": 245.792,
-        "treeshap_xai": 11.886,
-        "agent3_retrieval": 251.151,
-        "total_midsem_pipeline": 508.918
+        "gate_g1": 0.086,
+        "agent1_profiler": 0.029,
+        "agent2_lightgbm": 181.204,
+        "treeshap_xai": 10.469,
+        "agent3_retrieval": 84.368,
+        "total_midsem_pipeline": 276.155
       }
     },
     {
@@ -74,12 +74,12 @@
       "max_precedent_similarity": 0.6586,
       "gate_g3_triggered": false,
       "stage_latencies_ms": {
-        "gate_g1": 0.047,
-        "agent1_profiler": 0.019,
-        "agent2_lightgbm": 0.992,
-        "treeshap_xai": 10.972,
-        "agent3_retrieval": 42.639,
-        "total_midsem_pipeline": 54.67
+        "gate_g1": 0.082,
+        "agent1_profiler": 0.035,
+        "agent2_lightgbm": 1.578,
+        "treeshap_xai": 7.483,
+        "agent3_retrieval": 18.991,
+        "total_midsem_pipeline": 28.169
       }
     },
     {
@@ -115,12 +115,12 @@
       "max_precedent_similarity": 0.618,
       "gate_g3_triggered": false,
       "stage_latencies_ms": {
-        "gate_g1": 0.076,
-        "agent1_profiler": 0.023,
-        "agent2_lightgbm": 1.452,
-        "treeshap_xai": 9.106,
-        "agent3_retrieval": 35.301,
-        "total_midsem_pipeline": 45.959
+        "gate_g1": 0.084,
+        "agent1_profiler": 0.021,
+        "agent2_lightgbm": 1.384,
+        "treeshap_xai": 7.622,
+        "agent3_retrieval": 27.45,
+        "total_midsem_pipeline": 36.561
       }
     },
     {
@@ -156,12 +156,12 @@
       "max_precedent_similarity": 0.735,
       "gate_g3_triggered": false,
       "stage_latencies_ms": {
-        "gate_g1": 0.078,
+        "gate_g1": 0.08,
         "agent1_profiler": 0.022,
-        "agent2_lightgbm": 1.449,
-        "treeshap_xai": 9.214,
-        "agent3_retrieval": 36.742,
-        "total_midsem_pipeline": 47.504
+        "agent2_lightgbm": 1.403,
+        "treeshap_xai": 7.238,
+        "agent3_retrieval": 30.484,
+        "total_midsem_pipeline": 39.227
       }
     },
     {
@@ -197,35 +197,35 @@
       "max_precedent_similarity": 0.6578,
       "gate_g3_triggered": false,
       "stage_latencies_ms": {
-        "gate_g1": 0.081,
-        "agent1_profiler": 0.022,
-        "agent2_lightgbm": 1.497,
-        "treeshap_xai": 9.108,
-        "agent3_retrieval": 57.358,
-        "total_midsem_pipeline": 68.067
+        "gate_g1": 0.076,
+        "agent1_profiler": 0.021,
+        "agent2_lightgbm": 1.442,
+        "treeshap_xai": 7.43,
+        "agent3_retrieval": 24.629,
+        "total_midsem_pipeline": 33.598
       }
     }
   ],
   "end_to_end_latency_profile_50_cases": {
     "agent1": {
-      "p50_ms": 0.02,
-      "p95_ms": 0.023
+      "p50_ms": 0.028,
+      "p95_ms": 0.034
     },
     "agent2": {
-      "p50_ms": 1.357,
-      "p95_ms": 1.504
+      "p50_ms": 1.89,
+      "p95_ms": 2.816
     },
     "treeshap": {
-      "p50_ms": 9.012,
-      "p95_ms": 9.466
+      "p50_ms": 13.109,
+      "p95_ms": 17.045
     },
     "agent3": {
-      "p50_ms": 23.445,
-      "p95_ms": 26.378
+      "p50_ms": 27.884,
+      "p95_ms": 36.805
     },
     "total": {
-      "p50_ms": 33.959,
-      "p95_ms": 37.024
+      "p50_ms": 43.189,
+      "p95_ms": 60.64
     }
   }
 }

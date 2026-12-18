@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fraudscope.data.synthetic_generator import generate_synthetic_corpus, row_to_alert_payload_dict
 from fraudscope.profiling.behaviour_profiler import BehaviourProfiler
+from fraudscope.schemas.evidence import EvidenceBundle, EvidenceConflictFlag
 from fraudscope.schemas.features import BEHAVIORAL_FEATURE_NAMES
 from fraudscope.schemas.transaction import validate_alert_payload
 
@@ -44,3 +45,28 @@ def test_agent1_24_feature_vector_consistency() -> None:
         assert arr.shape == (24,)
         for idx, fname in enumerate(BEHAVIORAL_FEATURE_NAMES):
             assert abs(float(arr[idx]) - float(row[fname])) < 1e-4
+
+
+def test_evidence_bundle_g4_dual_path_conflict_contract() -> None:
+    bundle = EvidenceBundle(
+        case_id="FS-G4-TEST",
+        evidence_index=0.65,
+        missing_documents=["address_doc_present"],
+        conflict_flags=[
+            EvidenceConflictFlag(
+                rule_id="R_IP_DEV_GEO_MISMATCH",
+                severity="HIGH",
+                channels_involved=["IP", "DEVICE"],
+                description="IP country NGA conflicts with Device country GBR at geo_velocity=2400 km/h",
+            )
+        ],
+        gate_g4_triggered=True,
+        routing_state="G4_CONFLICT_HOLD",
+        autonomous_routing_allowed=False,
+        diagnostic_xai_only=True,
+        assigned_escalation_queue="Fraud Operations Lead Conflict Resolution Queue",
+    )
+    assert bundle.gate_g4_triggered is True
+    assert bundle.autonomous_routing_allowed is False
+    assert bundle.diagnostic_xai_only is True
+    assert bundle.routing_state == "G4_CONFLICT_HOLD"

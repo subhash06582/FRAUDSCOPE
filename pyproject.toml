@@ -42,3 +42,6 @@ include = ["fraudscope*"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-v"
+filterwarnings = [
+    "ignore:Converting .*np\\.inexact.*:DeprecationWarning:shap.*",
+]
