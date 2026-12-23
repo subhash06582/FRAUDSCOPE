@@ -108,9 +108,13 @@ def main() -> None:
                 st.dataframe(pd.DataFrame(lat_rows), use_container_width=True)
 
     with tab_inspect:
+        typ_options = ["ALL", "ATO", "APP", "MONEY_MULE", "CNP", "LEGIT"]
+        qp_typ = str(st.query_params.get("typology", "ALL")).upper()
+        default_idx = typ_options.index(qp_typ) if qp_typ in typ_options else 0
         typ_choice = st.selectbox(
             "Filter Test Alerts by Ground-Truth Typology",
-            ["ALL", "ATO", "APP", "MONEY_MULE", "CNP", "LEGIT"],
+            typ_options,
+            index=default_idx,
         )
         subset = test_df if typ_choice == "ALL" else test_df[test_df["ground_truth_typology"] == typ_choice]
         case_id = st.selectbox("Select Test Case ID", subset["case_id"].head(50).tolist())

@@ -150,8 +150,16 @@ class GateG1ValidationResult(BaseModel):
     errors: list[str] = Field(default_factory=list)
 
 
-def validate_alert_payload(raw_payload: dict[str, Any]) -> GateG1ValidationResult:
-    """Execute Gate G1 strict Pydantic v2 validation on an incoming alert payload."""
+def validate_alert_payload(
+    raw_payload: dict[str, Any],
+    *,
+    audit_ledger: Any | None = None,
+) -> GateG1ValidationResult:
+    """Execute Gate G1 strict Pydantic v2 validation on an incoming alert payload.
+
+    When validation fails and an ``audit_ledger`` is provided, appends a
+    tamper-evident ``REJECT_TO_REPAIR_QUEUE`` event before halting ML inference.
+    """
     case_id = raw_payload.get("case_id") if isinstance(raw_payload, dict) else None
     try:
         validated = MultiTypologyAlertPayload.model_validate(raw_payload)
@@ -167,9 +175,18 @@ def validate_alert_payload(raw_payload: dict[str, Any]) -> GateG1ValidationResul
             f"{'.'.join(str(part) for part in err['loc'])}: {err['msg']}"
             for err in exc.errors()
         ]
+        safe_case_id = str(case_id) if case_id is not None else None
+        if audit_ledger is not None:
+            audit_ledger.append(
+                stage="GATE_G1_INTAKE",
+                actor="schema_gatekeeper_g1",
+                action="REJECT_TO_REPAIR_QUEUE",
+                case_id=safe_case_id,
+                payload_summary={"error_count": len(err_msgs), "errors": err_msgs[:5]},
+            )
         return GateG1ValidationResult(
             passed=False,
-            case_id=str(case_id) if case_id is not None else None,
+            case_id=safe_case_id,
             payload=None,
             action="REJECT_TO_REPAIR_QUEUE",
             errors=err_msgs,

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fraudscope.data.synthetic_generator import generate_synthetic_corpus, row_to_alert_payload_dict
+from fraudscope.persistence.audit_ledger import AuditLedger
 from fraudscope.profiling.behaviour_profiler import BehaviourProfiler
 from fraudscope.schemas.evidence import EvidenceBundle, EvidenceConflictFlag
 from fraudscope.schemas.features import BEHAVIORAL_FEATURE_NAMES
@@ -31,6 +34,25 @@ def test_gate_g1_rejects_malformed_or_missing_fields() -> None:
     assert res.action == "REJECT_TO_REPAIR_QUEUE"
     assert res.payload is None
     assert len(res.errors) >= 2
+
+
+def test_gate_g1_rejection_logs_to_audit_ledger(tmp_path: Path) -> None:
+    df = generate_synthetic_corpus(n_cases=5, seed=13)
+    raw = row_to_alert_payload_dict(df.iloc[0])
+    raw["amount_usd"] = -10.0  # trigger Gate G1 failure
+    ledger = AuditLedger(ledger_path=tmp_path / "g1_reject_audit.jsonl")
+
+    res = validate_alert_payload(raw, audit_ledger=ledger)
+    assert res.passed is False
+    assert res.action == "REJECT_TO_REPAIR_QUEUE"
+
+    events = ledger.read_events()
+    assert len(events) == 1
+    assert events[0].stage == "GATE_G1_INTAKE"
+    assert events[0].action == "REJECT_TO_REPAIR_QUEUE"
+    assert events[0].case_id == res.case_id
+    valid, count, errs = ledger.verify_chain()
+    assert valid is True and count == 1 and errs == []
 
 
 def test_agent1_24_feature_vector_consistency() -> None:
